@@ -17,7 +17,7 @@ This is your typical small project, with:
 .. [[end long_description]]
 
 
-This part will be ignored for setup.py ``long_description``, due to ``[[end long_description]]`` hidden token above (see source of this README, line 15)
+This part will be ignored for setup.py ``long_description``, due to ``[[end long_description]]`` hidden token above (see the source of this README)
 
 * project layout is::
 
@@ -40,20 +40,20 @@ This part will be ignored for setup.py ``long_description``, due to ``[[end long
 
     setup(
         name="direct",
-        setup_requires=['setupmeta']
+        setup_requires=["setupmeta"],
     )
 
 
 * ``direct/__init__.py`` contents::
 
     """
-    A package implemented by one direct ((not under src/)) module folder
+    A package implemented by one direct (not under src/) module folder
 
     keywords: direct, package
     author: Someone someone@example.com
     """
 
-    __version__ = '1.0.0'
+    __version__ = "1.0.0"
     __url__ = "https://github.com/codrsquad/simple"
     __download_url__ = "https://github.com/codrsquad/simple/archive/{version}.tar.gz"
 
@@ -62,22 +62,4 @@ This part will be ignored for setup.py ``long_description``, due to ``[[end long
         pass
 
 
-* ``explain`` output::
-
-              author: (auto-adjust          ) Someone
-                  \_: (direct/__init__.py:5 ) Someone someone@example.com
-        author_email: (auto-adjust          ) someone@example.com
-        bugtrack_url: (auto-fill            ) https://github.com/codrsquad/simple/issues
-         description: (direct/__init__.py:2 ) A package implemented by one direct ((not under src/)) module folder
-        download_url: (auto-fill            ) https://github.com/codrsquad/simple/archive/1.0.0.tar.gz
-                  \_: (direct/__init__.py:10) https://github.com/codrsquad/simple/archive/{version}.tar.gz
-        entry_points: (entry_points.ini     ) [console_scripts] direct = direct:main
-    install_requires: (requirements.txt     ) ['click>=6.7']
-            keywords: (direct/__init__.py:4 ) ['direct', 'package']
-             license: (auto-fill            ) Apache 2.0
-    long_description: (README.rst           ) 611 chars: direct: A package implemented by one direct ((not under src/)) module folder ...
-                name: (setup.py:4           ) direct
-            packages: (auto-fill            ) ['direct', 'direct.some_submodule']
-      setup_requires: (explicit             ) ['setupmeta']
-                 url: (direct/__init__.py:9 ) https://github.com/codrsquad/simple
-             version: (direct/__init__.py:8 ) 1.0.0
+* for the output of ``explain`` and other commands, see `expected.txt <expected.txt>`_

@@ -20,15 +20,18 @@ Surprises worth knowing:
   trailing `{dev}`), so a dirty checkout exactly on `v0.1.0` gives `0.1.1.dev0+dirty`.
 - With `distance` and `build-id`, a tag like `v0.1.3` yields `0.1.0` plus a warning: the
   patch component is the distance, so it can't be bumped either.
-- A repo with no tag, or no commit yet, yields `0.0.0` rather than an error; `Git.get_version()`
+- A repo with no tag, or no commit yet, counts from `0.0.0` rather than failing; `Git.get_version()`
   then counts commits itself.
-- Only tags matching `v*.*` count by default: a repo tagged `1.2.0` reports `0.0.0`.
 
 Bumping is `Versioning.bump()`: it checks branch, pending changes and remote tags, rewrites any
 `__version__`-style line it found in `.py` sources (`update_sources()`, by recorded file:line),
 commits that with `--no-verify`, then `Git.apply_tag()` refuses if the branch is behind its
-remote, and creates an annotated `v<version>` tag. Every git call goes through `Git.run_git()`,
-which prints instead of running when `--commit` isn't given.
+remote, and creates an annotated `v<version>` tag. Every git call goes through `Git.run_git()`. Those
+that change something, and `git fetch`, only get printed when `--commit` isn't given.
+
+**🐞 Known issue:** `Git.apply_tag()` checks that the branch isn't behind too late, after the version
+was committed. A refused bump then leaves a "Version ..." commit (with `--push`, it's `git push` that
+fails, with the same result). It only happens if a `.py` file states the version.
 
 `.setupmeta.version` is written whenever the git root isn't the project dir, so that a copy of
 the project without `.git` (pip builds in a temp dir) still knows its version.

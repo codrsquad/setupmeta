@@ -1,6 +1,9 @@
 # Changelog
 
-## 4.0.1
+## 4.1.0
+
+- New user guide: <https://codrsquad.github.io/setupmeta/>. The README is now a short introduction, in
+  markdown.
 
 - Leaner sdist: no longer bundles `tests/`, `examples/`, `docs/` and `tox.ini`
 
@@ -8,7 +11,7 @@
 
     - Code modernized for py3.10+ (f-strings, removed py2 leftovers), enabled ruff `UP` rule
 
-    - Using [check-sdist](https://pypi.org/project/check-sdist/) via `twine check --strict`
+    - Checking markdown with [rumdl](https://github.com/rvben/rumdl)
 
     - Bumped GitHub actions
 
@@ -51,8 +54,8 @@
 
 - Stopped using `pkg_resources`.
 
-- Removed `--deptree` flag from redefined `check` command, this way of visualizing
-  a dependency tree is not useful anymore, please use `uv pip tree` or [hdeps](https://pypi.org/project/hdeps/) instead.
+- Removed `--deptree` flag from redefined `check` command, this way of visualizing a dependency tree is
+  not useful anymore, please use `uv pip tree` or [hdeps](https://pypi.org/project/hdeps/) instead.
 
 ## 3.7.2 - 2025-03-20
 
@@ -73,7 +76,8 @@
 
 - Better support for PEP-517, extract `Requires-Dist:` from `PKG-INFO` if `requires.txt` is missing
 
-- `.egg` files are not published anymore, see https://blog.pypi.org/posts/2023-06-26-deprecate-egg-uploads/
+- `.egg` files are not published anymore, see
+  <https://blog.pypi.org/posts/2023-06-26-deprecate-egg-uploads/>
 
 ## 3.4.1 - 2023-09-22
 
@@ -89,7 +93,7 @@
 - Allow to configure format of git version tag via the advanced dict-form of `versioning`,
   example:
 
-  ```
+  ```text
   versioning={
       "main": "{major}.{minor}.{distance}",
       "extra": "{dirty}",
@@ -108,8 +112,8 @@
 
 ## 3.3.0 - 2021-06-14
 
-- Do not auto-fill `tests_require` any more, it is deprecated,
-  see https://setuptools.readthedocs.io/en/latest/userguide/dependency_management.html#optional-dependencies
+- Do not auto-fill `tests_require` any more, it is deprecated, see
+  <https://setuptools.readthedocs.io/en/latest/userguide/dependency_management.html#optional-dependencies>
 
 ## 3.2.0 - 2021-05-17
 
@@ -121,35 +125,36 @@
 ## 3.1.0 - 2021-04-15
 
 - Don't try and modify any git url from `requirements.txt`, it is too much of a moving target
-  and the whole thing is debated: https://github.com/pypa/pip/issues/5898
+  and the whole thing is debated: <https://github.com/pypa/pip/issues/5898>
 
 - Do not auto-fill any `dependency_links` at all
 
 ## 3.0.0 - 2021-03-22
 
-- Yield [PEP-440](https://www.python.org/dev/peps/pep-0440/#public-version-identifiers) compliant versions
+- Yield [PEP-440](https://www.python.org/dev/peps/pep-0440/#public-version-identifiers) compliant
+  versions
 
 - Versions yielded by `setupmeta` 3.0 will differ from pre-3.0 versions:
 
-  - Character `"+"` is used exclusively to demarcate the local part of the version
+    - Character `"+"` is used exclusively to demarcate the local part of the version
 
-  - Character `"."` is used exclusively to demarcate local segments
-    (this is not configurable yet, and won't be unless by popular request)
+    - Character `"."` is used exclusively to demarcate local segments
+      (this is not configurable yet, and won't be unless by popular request)
 
-  - The "main" part remains intact, except for `devcommit`, furthermore only known PEP-440
-    "main version part" bits can ever be in the main part (anything that is mistakenly
-    specified to be in the main part gets automatically shifted to the local part)
+    - The "main" part remains intact, except for `devcommit`, furthermore only known PEP-440
+      "main version part" bits can ever be in the main part (anything that is mistakenly
+      specified to be in the main part gets automatically shifted to the local part)
 
-  - "local" part is always shown now, no need to use `"!"` character (now deprecated),
-    except for `{devcommit}` and `{dirty}` markers, which will not lead to a local part
-    being shown when exactly on git tag.
+    - "local" part is always shown now, no need to use `"!"` character (now deprecated),
+      except for `{devcommit}` and `{dirty}` markers, which will not lead to a local part
+      being shown when exactly on git tag.
 
-  - `devcommit` yields `.devN` (number of commits since last tag) instead of a lone `.dev`
+    - `devcommit` yields `.devN` (number of commits since last tag) instead of a lone `.dev`
 
-  - `build-id`, and any strategy showing the commit id, always shows the local part
+    - `build-id`, and any strategy showing the commit id, always shows the local part
 
-  - The `separator` advanced argument is retired (deprecation warning if specified),
-    as is any separator other than `"+"`
+    - The `separator` advanced argument is retired (deprecation warning if specified),
+      as is any separator other than `"+"`
 
 ## 2.9.0 - 2021-03-15
 
@@ -162,7 +167,7 @@
 
 - Use the most common `setuptools.find_packages()` call (without arguments)
 
-- Moved repo to https://github.com/codrsquad
+- Moved repo to <https://github.com/codrsquad>
 
 ## 2.8.2 - 2020-11-19
 
@@ -174,7 +179,7 @@
 
 - Bundled tests in sdist, to allow for users wanting to rerun the tests to be able to do so from sdist
 
-- Using https://pypi.org/project/check-manifest/
+- Using <https://pypi.org/project/check-manifest/>
 
 ## 2.8.0 - 2020-10-29
 
@@ -206,9 +211,9 @@
 
 - Further refine hooks (#56)
 
-  - Add legacy hook to ease transition in rare cases.
+    - Add legacy hook to ease transition in rare cases.
 
-  - Ensure our dist finalization runs first.
+    - Ensure our dist finalization runs first.
 
 ## 2.7.11 - 2020-06-30
 
@@ -220,7 +225,8 @@
 
 ## 2.7.9 - 2020-06-17
 
-- Always ensure a number is added to version parts such as `rc`, as per [PEP-440](https://www.python.org/dev/peps/pep-0440/#public-version-identifiers)
+- Always ensure a number is added to version parts such as `rc`, as per
+  [PEP-440](https://www.python.org/dev/peps/pep-0440/#public-version-identifiers)
 
 ## 2.7.8 - 2020-05-21
 
@@ -230,7 +236,8 @@
 
 - Don't do full auto-fill when invoked with `--name`
 
-- Added tests, do not try to follow relative paths in `requirements.txt` (pip doesn't accept them anyway)
+- Added tests, do not try to follow relative paths in `requirements.txt` (pip doesn't accept them
+  anyway)
 
 ## 2.7.6 - 2020-05-14
 
@@ -273,7 +280,8 @@
 
 ## 2.6.24 - 2020-03-31
 
-- Added command `uber_egg`, to support creating [spark](https://spark.apache.org/docs/latest/index.html)-like "uber eggs"
+- Added command `uber_egg`, to support creating
+  [spark](https://spark.apache.org/docs/latest/index.html)-like "uber eggs"
 
 ## 2.6.20 - 2020-03-03
 
@@ -388,13 +396,15 @@
 
 ## 2.0.6 - 2018-09-11
 
-- Show how many [requirements](https://github.com/codrsquad/setupmeta#requirements) were abstracted/skipped (if any) in `setup.py check`
+- Show how many [requirements](https://codrsquad.github.io/setupmeta/requirements/) were
+  abstracted/skipped (if any) in `setup.py check`
 
 - Warn if current version tag mention patch while versioning strategy doesn't
 
 - Make sure local tags match remote before pushing a new bumped version tag
 
-- Auto-fill dependencies accordingly to recommendations in https://packaging.python.org/discussions/install-requires-vs-requirements/
+- Auto-fill dependencies accordingly to recommendations in
+  <https://packaging.python.org/discussions/install-requires-vs-requirements/>
 
 - Added support for `.dev` versioning
 
@@ -418,11 +428,13 @@
 
 - Use `g0000000` as commit-id instead of `initial` when no commit took place yet
 
-- Hook earlier, into `parse_command_line` instead of `get_option_dict` in order for `setup.py --version` (and similar) to work
+- Hook earlier, into `parse_command_line` instead of `get_option_dict` in order for `setup.py --version`
+  (and similar) to work
 
 - Added pre-defined versioning strategy `post`
 
-- Renamed pre-defined versioning strategies, to better convey their intent: `changes` -> `distance` and `tag` -> `post`
+- Renamed pre-defined versioning strategies, to better convey their intent: `changes` -> `distance` and
+  `tag` -> `post`
 
 ## 1.3.6 - 2018-01-14
 
@@ -458,7 +470,8 @@
 
 - Using `versioning` on setupmeta, which can now bump itself
 
-- Added support for `versioning` key in setup.py, setupmeta can now compute version from git tags, and bump that version
+- Added support for `versioning` key in setup.py, setupmeta can now compute version from git tags, and
+  bump that version
 
 - Removed support for Pipfile
 
@@ -480,7 +493,8 @@
 
 - Fixed bootstrap, so that `PKG-INFO` gets the right metadata (bootstrapping in 2 passes)
 
-- Use 1st line of README file as short description if no docstrings are found, accept description in project docstrings (not only setup.py)
+- Use 1st line of README file as short description if no docstrings are found, accept description in
+  project docstrings (not only setup.py)
 
 - Allow to use portion of README via `.. [[end long_description]]`
 
