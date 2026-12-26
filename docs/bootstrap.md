@@ -12,4 +12,10 @@ its own entry points are registered, ie: once `setupmeta.egg-info/` exists. Our
 That's also why `entry_points`, `packages` and `name` are stated explicitly instead of
 auto-filled: they must be right before setupmeta can run.
 
+**🐞 Known issue:** in a fresh clone, the first build or install of setupmeta has version `0.0.0`,
+whether from `uv build`, `pip install .` or `tox -e venv`. It's right from the second one on, as
+`setupmeta.egg-info/` is there by then. Releases rely on that: in `.github/workflows/release.yml`,
+`tox -e py` installs setupmeta before `uv build` runs. Without it, `0.0.0` would be published. Projects
+that use setupmeta aren't affected.
+
 Changes here can break installing setupmeta itself: get maintainer review.

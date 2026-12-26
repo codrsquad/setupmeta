@@ -28,8 +28,8 @@ This example shows:
 
 
     setup(
-        name='single',
-        setup_requires=['setupmeta']
+        name="single",
+        setup_requires=["setupmeta"],
     )
 
 
@@ -42,19 +42,7 @@ This example shows:
     author: Someone someone@example.com
     """
 
-    __version__ = '0.1.0'
+    __version__ = "0.1.0"
 
 
-* ``explain`` output::
-
-              author: (auto-adjust ) Someone
-                  \_: (single.py:5 ) Someone someone@example.com
-        author_email: (auto-adjust ) someone@example.com
-         description: (README.rst:1) A package implemented by a single .py file
-                  \_: (single.py:2 ) This is a python package implemented by a single .py file
-             license: (single.py:4 ) MIT
-    long_description: (README.rst  ) 1600 chars: single: A package implemented by a single .py file ...
-                name: (explicit    ) single
-          py_modules: (auto-fill   ) ['single']
-      setup_requires: (explicit    ) ['setupmeta']
-             version: (single.py:8 ) 0.1.0
+* for the output of ``explain`` and other commands, see `expected.txt <expected.txt>`_

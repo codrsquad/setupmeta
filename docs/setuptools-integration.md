@@ -27,4 +27,4 @@ Commands are classes decorated with `@MetaCommand` (`setupmeta/commands.py`), wh
 setuptools' own behavior, since we override that command for everyone who has us installed.
 
 setuptools deprecated `setup_requires` (it warns about `fetch_build_eggs`), so this activation
-mechanism is on borrowed time, see [known gaps](./known-gaps.md).
+mechanism is on borrowed time, see [future](./future.md).

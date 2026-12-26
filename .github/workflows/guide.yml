@@ -1,0 +1,52 @@
+name: Guide
+
+# Builds the user guide on every change to it, publishes it to https://codrsquad.github.io/setupmeta/ from main
+# (repo Settings > Pages > Source: GitHub Actions)
+on:
+  push:
+    branches: [ main ]
+    paths: [ "guide/**", "zensical.toml", ".github/workflows/guide.yml" ]
+  pull_request:
+    branches: [ main ]
+    paths: [ "guide/**", "zensical.toml", ".github/workflows/guide.yml" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false  # Let a publish in progress finish
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: "3.14"
+
+    - uses: astral-sh/setup-uv@v10.4.2
+    - run: uvx --with tox-uv tox -e guide
+    - uses: actions/upload-pages-artifact@v5
+      with:
+        path: .tox/guide-site
+
+  publish:
+
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v5

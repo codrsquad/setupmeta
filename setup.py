@@ -53,6 +53,7 @@ if __name__ == "__main__":
         "entry_points": ENTRY_POINTS,
         "packages": ["setupmeta"],
         "python_requires": ">=3.10",
+        "project_urls": {"Documentation": "https://codrsquad.github.io/setupmeta/"},
         "zip_safe": True,
         "classifiers": [
             "Development Status :: 5 - Production/Stable",

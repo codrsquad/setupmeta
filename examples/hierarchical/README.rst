@@ -16,7 +16,7 @@ This is a project that keeps its code under a ``src/`` subfolder:
 .. [[end long_description]]
 
 
-This part will be ignored for setup.py ``long_description``, due to ``[[end long_description]]`` hidden token above (see source of this README, line 15)
+This part will be ignored for setup.py ``long_description``, due to ``[[end long_description]]`` hidden token above (see the source of this README)
 
 * project layout is::
 
@@ -39,7 +39,7 @@ This part will be ignored for setup.py ``long_description``, due to ``[[end long
 
     setup(
         name="hierarchical",
-        setup_requires=['setupmeta']
+        setup_requires=["setupmeta"],
     )
 
 
@@ -52,7 +52,7 @@ This part will be ignored for setup.py ``long_description``, due to ``[[end long
     author: Someone someone@example.com
     """
 
-    __version__ = '1.0.0'
+    __version__ = "1.0.0"
     __url__ = "https://github.com/codrsquad"
     __download_url__ = "archive/{version}.tar.gz"
 
@@ -61,25 +61,4 @@ This part will be ignored for setup.py ``long_description``, due to ``[[end long
         pass
 
 
-* ``explain`` output::
-
-              author: (auto-adjust                    ) Someone
-                  \_: (src/hierarchical/__init__.py:5 ) Someone someone@example.com
-        author_email: (auto-adjust                    ) someone@example.com
-        bugtrack_url: (auto-fill                      ) https://github.com/codrsquad/hierarchical/issues
-         description: (README.rst:1                   ) A hierarchical package (code under src/)
-                  \_: (src/hierarchical/__init__.py:2 ) A hierarchical package (code under src/, tests under tests/)
-        download_url: (auto-fill                      ) https://github.com/codrsquad/hierarchical/archive/1.0.0.tar.gz
-                  \_: (src/hierarchical/__init__.py:10) archive/{version}.tar.gz
-        entry_points: (entry_points.ini               ) [console_scripts] hierarchical = hierarchical:main subm = hierarchical.submodule:main
-    install_requires: (requirements.txt               ) ['click>=6.7', 'pytest-cov']
-            keywords: (src/hierarchical/__init__.py:4 ) ['hierarchical', 'package']
-             license: (auto-fill                      ) MIT
-    long_description: (README.rst                     ) 616 chars: hierarchical: A hierarchical package (code under src/) ...
-                name: (setup.py:4                     ) hierarchical
-         package_dir: (auto-fill                      ) {: src}
-            packages: (auto-fill                      ) ['hierarchical', 'hierarchical.submodule']
-      setup_requires: (explicit                       ) ['setupmeta']
-                 url: (auto-fill                      ) https://github.com/codrsquad/hierarchical
-                  \_: (src/hierarchical/__init__.py:9 ) https://github.com/codrsquad
-             version: (src/hierarchical/__init__.py:8 ) 1.0.0
+* for the output of ``explain`` and other commands, see `expected.txt <expected.txt>`_

@@ -25,4 +25,4 @@ never abstracted, since it's meant as a `pip-compile` input.
 
 README handling is in `setupmeta/content.py`. The `.. [[end long_description]]` and
 `.. [[include ...]]` tokens only count when nothing but whitespace surrounds them on their line:
-that's what lets our own README mention them inside RST literals without being cut short.
+that's what lets a README mention them in its text without being cut short.

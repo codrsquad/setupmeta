@@ -1,0 +1,30 @@
+/* A few touches on top of the theme: a hero and cards on the home page */
+
+.sm-hero {
+  margin: 0.5rem 0 1.5rem;
+}
+.sm-hero h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+.sm-hero .sm-tagline {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  margin-top: 0;
+}
+.sm-hero .md-button {
+  margin: 0.3rem 0.4rem 0.3rem 0;
+}
+
+/* Home page cards: two by two on a wide screen */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.sm-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Pages are short: no table of contents, the navigation lists pages only */
+.md-nav.md-nav--secondary {  /* !important: the theme shows it under the active page, more specifically */
+  display: none !important;
+}

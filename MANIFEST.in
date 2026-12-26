@@ -1,4 +1,4 @@
 include LICENSE
 include CHANGELOG.md
-include README.rst
+include README.md
 prune tests

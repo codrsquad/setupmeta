@@ -166,8 +166,7 @@ class Git(Scm):
 
     def git_describe_output(self):
         """
-        Determine version tag from git
-        Unfortunately 'git describe --match' does not accept regexes, otherwise we'd do '^v?[0-9]+\\.'
+        Determine version tag from git, only tags matching 'version_tag' are considered ('v*.*' by default)
         """
         override = os.environ.get("SETUPMETA_GIT_DESCRIBE_COMMAND")
         if override:
